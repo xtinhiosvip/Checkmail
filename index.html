@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>XTINHIOS - Free Fire ID Checker</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    font-family:Arial,sans-serif;
+    background:
+        radial-gradient(circle at top,#063b66,#020617 45%,#000);
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.box{
+    width:100%;
+    max-width:430px;
+    padding:28px;
+    border-radius:24px;
+    background:rgba(8,15,30,.95);
+    border:1px solid #009dff;
+    box-shadow:
+        0 0 25px rgba(0,157,255,.25),
+        inset 0 0 25px rgba(0,157,255,.04);
+}
+
+.logo{
+    text-align:center;
+    font-size:32px;
+    font-weight:900;
+    color:#00b7ff;
+    text-shadow:0 0 15px #008cff;
+}
+
+.title{
+    text-align:center;
+    margin-top:7px;
+    color:#aaa;
+    font-size:14px;
+    margin-bottom:28px;
+}
+
+label{
+    display:block;
+    margin-bottom:9px;
+    font-weight:bold;
+}
+
+input{
+    width:100%;
+    padding:15px;
+    border-radius:13px;
+    border:1px solid #26364d;
+    background:#020617;
+    color:white;
+    font-size:16px;
+    outline:none;
+}
+
+input:focus{
+    border-color:#00aaff;
+    box-shadow:0 0 12px rgba(0,170,255,.25);
+}
+
+button{
+    width:100%;
+    padding:15px;
+    margin-top:15px;
+    border:0;
+    border-radius:13px;
+    background:linear-gradient(90deg,#007bff,#00d4ff);
+    color:white;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:active{
+    transform:scale(.97);
+}
+
+.loading{
+    display:none;
+    text-align:center;
+    margin-top:20px;
+    color:#00c8ff;
+}
+
+.spinner{
+    width:30px;
+    height:30px;
+    margin:0 auto 10px;
+    border:3px solid #1e293b;
+    border-top-color:#00b7ff;
+    border-radius:50%;
+    animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+    to{
+        transform:rotate(360deg);
+    }
+}
+
+.result{
+    display:none;
+    margin-top:20px;
+    padding:18px;
+    border-radius:15px;
+    background:#020617;
+    border:1px solid #164e63;
+}
+
+.success{
+    color:#00ff9d;
+    font-weight:bold;
+    font-size:17px;
+}
+
+.email{
+    margin-top:10px;
+    padding:13px;
+    border-radius:10px;
+    background:#071a2a;
+    color:#00c8ff;
+    font-size:18px;
+    font-weight:bold;
+    word-break:break-all;
+}
+
+.demo{
+    margin-top:14px;
+    color:#ffcc00;
+    font-size:13px;
+    line-height:1.5;
+}
+
+.footer{
+    text-align:center;
+    margin-top:22px;
+    color:#64748b;
+    font-size:12px;
+    line-height:1.5;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <div class="logo">XTINHIOS</div>
+
+    <div class="title">
+        FREE FIRE ID • EMAIL DEMO CHECKER
+    </div>
+
+    <label>Nhập ID Free Fire</label>
+
+    <input
+        id="ffid"
+        type="text"
+        inputmode="numeric"
+        maxlength="20"
+        placeholder="Nhập ID Free Fire..."
+    >
+
+    <button onclick="checkID()">
+        🔍 KIỂM TRA ID
+    </button>
+
+    <div class="loading" id="loading">
+        <div class="spinner"></div>
+         Đang tra cứu email xác thức
+    </div>
+
+    <div class="result" id="result"></div>
+
+    <div class="footer">
+        XTINHIOS © 2026<br>
+        Email hiển thị chỉ là dữ liệu DEMO được tạo trên trình duyệt.
+    </div>
+
+</div>
+
+<script>
+
+function checkID(){
+
+    const id = document.getElementById("ffid").value.trim();
+
+    const loading = document.getElementById("loading");
+    const result = document.getElementById("result");
+
+    result.style.display = "none";
+
+    if(!/^[0-9]{6,20}$/.test(id)){
+
+        result.style.display = "block";
+
+        result.innerHTML = `
+            <div style="color:#ff4d4d;font-weight:bold;">
+                ❌ ID không hợp lệ
+            </div>
+
+            <p style="margin-top:10px;color:#aaa;">
+                địt cụ nhập cho đúng vào
+            </p>
+        `;
+
+        return;
+    }
+
+    loading.style.display = "block";
+
+    setTimeout(function(){
+
+        loading.style.display = "none";
+        result.style.display = "block";
+
+        // Tạo email giả lập dựa trên ID
+        const last4 = id.slice(-4);
+
+        const fakeEmail =
+            "freefire" +
+            last4 +
+            "****@demo.xtinhios.local";
+
+        result.innerHTML = `
+
+            <div class="success">
+                ✅ KIỂM TRA HOÀN TẤT
+            </div>
+
+            <p style="margin-top:12px;">
+                <b>Free Fire ID:</b> ${id}
+            </p>
+
+            <p style="margin-top:14px;">
+                <b>Email DEMO được tạo:</b>
+            </p>
+
+            <div class="email">
+                ${fakeEmail}
+            </div>
+
+            <div class="demo">
+                ⚠️ Nhập id free fire để lấy mail 
+            </div>
+
+        `;
+
+    },1500);
+}
+
+</script>
+
+</body>
+</html>
